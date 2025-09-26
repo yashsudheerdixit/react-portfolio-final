@@ -1,0 +1,129 @@
+/* These are the core Tailwind directives. They must be at the top. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- Add these custom styles below the directives --- */
+html { 
+    scroll-behavior: smooth; 
+}
+body { 
+    font-family: 'Inter', sans-serif; 
+}
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+}
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.fade-in-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Custom Cursor for Desktop */
+@media (pointer: fine) {
+    html { cursor: none; }
+    #cursor-dot, #cursor-outline {
+        position: fixed;
+        top: 0;
+        left: 0;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transition: transform 0.1s ease-out, width 0.2s ease-out, height 0.2s ease-out;
+    }
+    #cursor-dot { width: 8px; height: 8px; }
+    #cursor-outline { width: 40px; height: 40px; }
+    #cursor-outline.hover { transform: translate(-50%, -50%) scale(1.5); }
+}
+
+/* Scroll to Top Button */
+#scroll-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: opacity 0.3s, transform 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+    z-index: 1000;
+}
+#scroll-to-top.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hero Button Pulse Animation */
+.pulse-btn {
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(67, 56, 202, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(67, 56, 202, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(67, 56, 202, 0); }
+}
+.dark .pulse-btn {
+    animation: pulse-dark 2s infinite;
+}
+@keyframes pulse-dark {
+     0% { box-shadow: 0 0 0 0 rgba(88, 166, 255, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(88, 166, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(88, 166, 255, 0); }
+}
+
+/* --- Light Mode --- */
+.light { background-color: #f3f4f6; color: #1f2937; }
+.light header { background-color: rgba(243, 244, 246, 0.8); border-bottom-color: #e5e7eb; }
+.light .section-title::after { background-color: #4338ca; }
+.light .card { background-color: #ffffff; border: 1px solid #e5e7eb; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.light .card:hover { box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); transform: translateY(-5px); }
+.light .tag { background-color: #e0e7ff; color: #3730a3; }
+.light .skill-card { background-color: #ffffff; }
+.light .contact-form input, .light .contact-form textarea { background-color: #e5e7eb; border-color: #d1d5db; color: #111827; transition: border-color 0.3s; }
+.light .contact-form input:focus, .light .contact-form textarea:focus { border-color: #4338ca; }
+.light #cursor-dot { background-color: #4338ca; }
+.light #cursor-outline { border: 2px solid #4338ca; }
+.light #hero { background: radial-gradient(ellipse at bottom, #dbeafe 0%, #f3f4f6 60%); }
+.light #scroll-to-top { background-color: #4338ca; color: white; }
+.light .text-header, .light .hero-text-main { color: #111827; }
+.light .text-nav, .light .hero-text-sub { color: #4b5563; }
+.light .text-nav:hover { color: #4338ca; }
+.light .mobile-menu { background-color: #f3f4f6; }
+.light footer { border-top-color: #e5e7eb; }
+
+/* --- Dark Mode --- */
+.dark { background-color: #0d1117; color: #c9d1d9; }
+.dark header { background-color: rgba(13, 17, 23, 0.8); border-bottom-color: #30363d; }
+.dark .section-title::after { background-color: #58a6ff; }
+.dark .card { background-color: #161b22; border: 1px solid #30363d; transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
+.dark .card:hover { border-color: #58a6ff; box-shadow: 0 0 20px rgba(88, 166, 255, 0.1); transform: translateY(-5px); }
+.dark .tag { background-color: rgba(88, 166, 255, 0.15); color: #58a6ff; }
+.dark .skill-card { background-color: #161b22; }
+.dark .contact-form input, .dark .contact-form textarea { background-color: #0d1117; border-color: #30363d; color: #c9d1d9; transition: border-color 0.3s; }
+.dark .contact-form input:focus, .dark .contact-form textarea:focus { border-color: #58a6ff; }
+.dark #cursor-dot { background-color: #58a6ff; }
+.dark #cursor-outline { border: 2px solid #58a6ff; }
+.dark #hero { background: radial-gradient(ellipse at bottom, #161b22 0%, #0d1117 60%); }
+.dark #scroll-to-top { background-color: #58a6ff; color: #0d1117; }
+.dark .text-header, .dark .hero-text-main { color: #f0f6fc; }
+.dark .text-nav, .dark .hero-text-sub { color: #8b949e; }
+.dark .text-nav:hover { color: #58a6ff; }
+.dark .mobile-menu { background-color: #161b22; }
+.dark footer { border-top-color: #30363d; }
+
